@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
+import { assetUrl } from '@/lib/paths';
 
 export const metadata: Metadata = {
   title: 'EFP Traffic Penalty System',
   description: 'Ethiopian Federal Police — Traffic Penalty Management (bilingual admin)',
-  icons: { icon: '/efp-logo.png' },
+  icons: { icon: assetUrl('/efp-logo.png') },
 };
 
 export const viewport: Viewport = {

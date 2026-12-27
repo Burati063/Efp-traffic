@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { Alert, Button, Field, Input } from '@/components/ui';
+import { assetUrl } from '@/lib/paths';
 import type { StaffProfile } from '@/lib/types';
 
 export default function LoginPage() {
@@ -72,7 +73,7 @@ export default function LoginPage() {
           <div className="flex items-center gap-4">
             <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-white p-2.5 shadow-2xl shadow-black/30 ring-1 ring-white/50">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/efp-logo.png" alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
+              <img src={assetUrl('/efp-logo.png')} alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">{t('brandTag')}</p>
@@ -117,7 +118,7 @@ export default function LoginPage() {
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-md ring-1 ring-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/efp-logo.png" alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
+              <img src={assetUrl('/efp-logo.png')} alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
             </div>
             <div>
               <p className="text-sm font-bold text-navy-950">{tApp('name')}</p>

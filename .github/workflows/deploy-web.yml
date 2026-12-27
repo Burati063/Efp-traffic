@@ -1,0 +1,79 @@
+name: Deploy web admin to GitHub Pages
+
+# Builds the static Next.js admin (web-admin/out) and publishes it to GitHub Pages.
+# Requires repository secrets SUPABASE_URL and SUPABASE_ANON_KEY
+# (Settings > Secrets and variables > Actions). Until they are set, the workflow
+# skips deployment with a warning.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web-admin/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.config.outputs.configured }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deploy secrets
+        id: config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SUPABASE_URL and SUPABASE_ANON_KEY secrets are not set. Skipping web deploy."
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web-admin/package-lock.json
+      - name: Install dependencies
+        working-directory: web-admin
+        run: npm ci
+      - name: Build static export
+        if: steps.config.outputs.configured == 'true'
+        working-directory: web-admin
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_BASE_PATH: /Efp-traffic
+          NEXT_PUBLIC_SMS_MODE: simulation
+        run: npm run build
+      - name: Configure GitHub Pages
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web-admin/out
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

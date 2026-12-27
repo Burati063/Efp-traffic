@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { isSmsSimulation, isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { useAppLocale } from '@/i18n/LocaleProvider';
+import { assetUrl, stripBasePath } from '@/lib/paths';
 import type { StaffProfile } from '@/lib/types';
 import { roleLabelKey } from '@/lib/utils';
 import { Spinner } from '@/components/ui';
@@ -63,7 +64,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
     <div className="flex items-center gap-3">
       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-lg shadow-black/20 ring-1 ring-white/40">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/efp-logo.png" alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
+        <img src={assetUrl('/efp-logo.png')} alt="Ethiopian Federal Police logo" className="h-full w-full object-contain" />
       </div>
       {!compact ? (
         <div className="min-w-0">
@@ -78,7 +79,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
 function SidebarContent({ profile, onNavigate }: { profile: StaffProfile; onNavigate?: () => void }) {
   const t = useTranslations('nav');
   const tApp = useTranslations('app');
-  const pathname = usePathname();
+  const pathname = stripBasePath(usePathname() ?? '/');
   const items = NAV_ITEMS.filter((item) => !item.adminOnly || profile.role === 'admin');
 
   return (
@@ -218,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen flex-col items-center justify-center gap-5 navy-gradient text-white">
         <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-2 shadow-xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/efp-logo.png" alt="Ethiopian Federal Police" className="h-full w-full object-contain" />
+          <img src={assetUrl('/efp-logo.png')} alt="Ethiopian Federal Police" className="h-full w-full object-contain" />
         </div>
         <Spinner className="h-6 w-6 text-gold-300" />
         <p className="text-sm text-navy-100/80">{tCommon('loading')}</p>
@@ -272,7 +273,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="flex items-center gap-2 lg:hidden">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1 ring-1 ring-slate-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/efp-logo.png" alt="EFP" className="h-full w-full object-contain" />
+                  <img src={assetUrl('/efp-logo.png')} alt="EFP" className="h-full w-full object-contain" />
                 </div>
                 <span className="truncate text-sm font-bold text-navy-950">EFP Traffic</span>
               </div>

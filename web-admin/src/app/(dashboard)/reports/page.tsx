@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Download, FileBarChart2, Printer, RefreshCw } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAppLocale } from '@/i18n/LocaleProvider';
+import { assetUrl } from '@/lib/paths';
 import type { PenaltyCategory, PenaltyRow, PenaltyStatus, StaffProfile } from '@/lib/types';
 import { PENALTY_SELECT } from '@/lib/types';
 import { daysAgoIso, errorKey, formatAmount, formatDate, nameFor, todayIso } from '@/lib/utils';
@@ -253,7 +254,7 @@ export default function ReportsPage() {
         <div className="flex items-start justify-between gap-4 border-b-2 border-slate-800 pb-3">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/efp-logo.png" alt="EFP" className="h-16 w-16 object-contain" />
+            <img src={assetUrl('/efp-logo.png')} alt="EFP" className="h-16 w-16 object-contain" />
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Ethiopian Federal Police · Traffic Police</p>
               <h1 className="text-xl font-bold text-navy-950">{t('reportTitle')}</h1>
