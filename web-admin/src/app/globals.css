@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', 'Noto Sans Ethiopic', 'Nyala', 'Segoe UI', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::selection {
+    background: #fde68a;
+    color: #0b1a33;
+  }
+}
+
+@layer utilities {
+  /* Ethiopian flag tricolour: green, yellow, red. */
+  .brand-gradient {
+    background-image: linear-gradient(90deg, #078930 0%, #fcdd09 50%, #da121a 100%);
+  }
+  .brand-gradient-soft {
+    background-image: linear-gradient(135deg, rgba(7, 137, 48, 0.12) 0%, rgba(252, 221, 9, 0.18) 50%, rgba(218, 18, 26, 0.12) 100%);
+  }
+  .ethiopia-text {
+    background-image: linear-gradient(90deg, #078930 0%, #d4a400 50%, #da121a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .navy-gradient {
+    background-image: linear-gradient(160deg, #0b1a33 0%, #12284c 52%, #0d3b2f 100%);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+/* Print styles used by the Reports page (Print / Save PDF). */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+    font-size: 10px;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-area {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-area table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+  }
+  .print-area th,
+  .print-area td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 5px;
+    text-align: left;
+    white-space: normal;
+  }
+  .print-area th {
+    background: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-area tr {
+    break-inside: avoid;
+  }
+  .no-print-shadow {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

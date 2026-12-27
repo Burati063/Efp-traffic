@@ -1,0 +1,15 @@
+{
+  "name": "efp-traffic-penalty-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ethiopian Federal Police Traffic Penalty Management System (Flutter apps + Next.js admin + Supabase)",
+  "scripts": {
+    "web:dev": "npm --prefix web-admin run dev",
+    "web:build": "npm --prefix web-admin run build",
+    "web:lint": "npm --prefix web-admin run lint",
+    "web:typecheck": "npm --prefix web-admin run typecheck",
+    "web:test": "npm --prefix web-admin test",
+    "check:l10n": "node tools/check_mobile_l10n.mjs",
+    "seed:demo": "node scripts/bootstrap-demo.mjs"
+  }
+}

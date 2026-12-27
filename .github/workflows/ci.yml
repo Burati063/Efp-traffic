@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web-admin:
+    name: Web admin (typecheck, lint, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-admin/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: example-anon-key-for-ci-build
+          NEXT_PUBLIC_SMS_MODE: simulation
+
+  mobile:
+    name: Flutter apps (analyze, test, i18n)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Shared core
+        working-directory: mobile/packages/efp_core
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter analyze
+          flutter test
+      - name: Police app
+        working-directory: mobile/police_app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Citizen app
+        working-directory: mobile/citizen_app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Bilingual key check
+        run: node tools/check_mobile_l10n.mjs
+
+  migrations:
+    name: Supabase migrations and seed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Apply migrations to a local Supabase database
+        run: |
+          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+          supabase db reset --debug
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup

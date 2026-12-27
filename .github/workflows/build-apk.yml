@@ -1,0 +1,60 @@
+name: Build Android APKs
+
+# Manual workflow: add SUPABASE_URL and SUPABASE_ANON_KEY as repository secrets,
+# run this workflow from the Actions tab, then download the APK artifacts.
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apks:
+    name: Build police and citizen APKs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check build secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Missing repository secrets. Add SUPABASE_URL and SUPABASE_ANON_KEY in GitHub > Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build police app APK
+        working-directory: mobile/police_app
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+      - name: Build citizen app APK
+        working-directory: mobile/citizen_app
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: efp-traffic-apks
+          if-no-files-found: error
+          path: |
+            mobile/police_app/build/app/outputs/flutter-apk/app-release.apk
+            mobile/citizen_app/build/app/outputs/flutter-apk/app-release.apk
