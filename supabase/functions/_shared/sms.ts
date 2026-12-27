@@ -15,10 +15,13 @@ export interface SmsPayload {
 
 export function buildPenaltySms(p: SmsPayload): string {
   const amount = p.amount.toFixed(2);
+  // Offence names in the catalogue often end with a full stop; remove it so
+  // the message never contains a doubled stop ("vehicle.. Fine").
+  const offence = p.offence.replace(/[\s.።]+$/u, "");
   if (p.language === "am") {
-    return `የኢፌዴሪ ፖሊስ ትራፊክ፡ የቅጣት ማጣቀሻ ${p.reference}። አሽከርካሪ፡ ${p.driverName}። ጥፋት፡ ${p.offence}። ቅጣት፡ ${amount} ብር። ቀን፡ ${p.penaltyDate}። በEFP Traffic መተግበሪያ ወይም በትራፊክ ፖሊስ ቢሮ ይክፈሉ።`;
+    return `የኢፌዴሪ ፖሊስ ትራፊክ፡ የቅጣት ማጣቀሻ ${p.reference}። አሽከርካሪ፡ ${p.driverName}። ጥፋት፡ ${offence}። ቅጣት፡ ${amount} ብር። ቀን፡ ${p.penaltyDate}። በEFP Traffic መተግበሪያ ወይም በትራፊክ ፖሊስ ቢሮ ይክፈሉ።`;
   }
-  return `EFP Traffic: Penalty ref ${p.reference}. Driver: ${p.driverName}. Offence: ${p.offence}. Fine: ETB ${amount}. Date: ${p.penaltyDate}. Pay in the EFP Traffic app or at a Traffic Police office.`;
+  return `EFP Traffic: Penalty ref ${p.reference}. Driver: ${p.driverName}. Offence: ${offence}. Fine: ETB ${amount}. Date: ${p.penaltyDate}. Pay in the EFP Traffic app or at a Traffic Police office.`;
 }
 
 export interface SmsResult {

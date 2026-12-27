@@ -46,14 +46,16 @@ class _FindDriverScreenState extends ConsumerState<FindDriverScreen> {
     _debounce = Timer(const Duration(milliseconds: 450), () => _search(term));
   }
 
-  Future<void> _search(String raw) async {
+  Future<void> _search(String raw, {bool dismissKeyboard = false}) async {
     _debounce?.cancel();
     final term = raw.trim();
     if (term.length < 2) {
       setState(() => _tooShort = term.length == 1);
       return;
     }
-    FocusScope.of(context).unfocus();
+    // Only close the keyboard when the officer taps search or sends the
+    // keyboard action. Typing must not lose focus on the debounce timer.
+    if (dismissKeyboard) FocusScope.of(context).unfocus();
     setState(() {
       _loading = true;
       _searched = true;
@@ -113,7 +115,7 @@ class _FindDriverScreenState extends ConsumerState<FindDriverScreen> {
                     textInputAction: TextInputAction.search,
                     textCapitalization: TextCapitalization.words,
                     onChanged: _onChanged,
-                    onSubmitted: _search,
+                    onSubmitted: (value) => _search(value, dismissKeyboard: true),
                     decoration: InputDecoration(
                       hintText: l10n.searchDrivers,
                       prefixIcon: const Icon(Icons.search_rounded),
@@ -137,7 +139,7 @@ class _FindDriverScreenState extends ConsumerState<FindDriverScreen> {
                     padding: const EdgeInsets.all(14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  onPressed: _loading ? null : () => _search(_controller.text),
+                  onPressed: _loading ? null : () => _search(_controller.text, dismissKeyboard: true),
                   child: const Icon(Icons.search_rounded, size: 22),
                 ),
               ],
