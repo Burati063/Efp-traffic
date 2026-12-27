@@ -29,6 +29,7 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.44.5'
           channel: stable
           cache: true
       - name: Build police app APK
