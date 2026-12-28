@@ -44,8 +44,8 @@ const _profile = StaffProfile(
   policeId: 'FP-001',
 );
 
-Future<void> _pumpHome(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(800, 2200);
+Future<void> _pumpHome(WidgetTester tester, {Size size = const Size(800, 2200)}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({'app_locale': 'en'});
@@ -103,6 +103,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('Find driver'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('actions and form work on a small phone screen', (tester) async {
+    await _pumpHome(tester, size: const Size(360, 640));
+    expect(tester.takeException(), isNull);
+    expect(find.text('New penalty'), findsOneWidget);
+    expect(find.text('Find driver'), findsOneWidget);
+    await tester.tap(find.text('New penalty'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Licence number'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find driver'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
     expect(find.byType(TextField), findsOneWidget);
   });
 }
