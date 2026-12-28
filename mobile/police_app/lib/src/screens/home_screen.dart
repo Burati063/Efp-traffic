@@ -205,29 +205,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   const SizedBox(height: 16),
 
                   // Actions
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _ActionCard(
-                          icon: Icons.post_add_rounded,
-                          title: l10n.newPenaltyManual,
-                          subtitle: l10n.newPenaltyManualHint,
-                          gradient: const LinearGradient(colors: [Color(0xFF12284C), Color(0xFF1F427F)]),
-                          onTap: _openManual,
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _ActionCard(
+                            icon: Icons.post_add_rounded,
+                            title: l10n.newPenaltyManual,
+                            subtitle: l10n.newPenaltyManualHint,
+                            gradient: const LinearGradient(colors: [Color(0xFF12284C), Color(0xFF1F427F)]),
+                            onTap: _openManual,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _ActionCard(
-                          icon: Icons.person_search_rounded,
-                          title: l10n.newPenaltyAuto,
-                          subtitle: l10n.newPenaltyAutoHint,
-                          gradient: const LinearGradient(colors: [Color(0xFF078930), Color(0xFF0B6E3B)]),
-                          onTap: _openAutomatic,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _ActionCard(
+                            icon: Icons.person_search_rounded,
+                            title: l10n.newPenaltyAuto,
+                            subtitle: l10n.newPenaltyAutoHint,
+                            gradient: const LinearGradient(colors: [Color(0xFF078930), Color(0xFF0B6E3B)]),
+                            onTap: _openAutomatic,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 22),
 
