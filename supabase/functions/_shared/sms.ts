@@ -31,14 +31,18 @@ export interface SmsResult {
 }
 
 export async function deliverSms(phone: string, message: string): Promise<SmsResult> {
-  const provider = (Deno.env.get("SMS_PROVIDER") ?? "simulation").toLowerCase();
+  // When SMS_PROVIDER is not set, send real SMS as soon as the AfroMessage
+  // key exists; otherwise stay in simulation mode.
+  const configured = (Deno.env.get("SMS_PROVIDER") ?? "").trim().toLowerCase();
+  const apiKeyValue = (Deno.env.get("AFROMESSAGE_API_KEY") ?? "").trim();
+  const provider = configured || (apiKeyValue ? "afromessage" : "simulation");
 
   if (provider === "simulation") {
     return { provider: "simulation", status: "simulated" };
   }
 
   if (provider === "afromessage") {
-    const apiKey = Deno.env.get("AFROMESSAGE_API_KEY");
+    const apiKey = apiKeyValue;
     if (!apiKey) {
       return { provider: "afromessage", status: "failed", error: "AFROMESSAGE_API_KEY is missing" };
     }
